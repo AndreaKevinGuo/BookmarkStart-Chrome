@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-bg="solid">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>起始页</title>
+  <link rel="icon" type="image/png" href="icons/icon16.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="init-paint.js"></script>
+</head>
+<body>
+  <div id="bg-layer" aria-hidden="true"></div>
+  <div id="bg-overlay" aria-hidden="true"></div>
+
+  <main id="stage" aria-label="书签起始页">
+    <div id="content-shell">
+      <!-- Auto-hidden top search bar in normal flow so it moves together with the grid -->
+      <header id="search-bar-wrap" class="search-bar-wrap" aria-hidden="true">
+        <div class="search-bar-inner">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8"/>
+              <path d="M10.7 10.7L14 14"/>
+            </svg>
+            <input id="search-input" type="search" placeholder="搜索书签" autocomplete="off" spellcheck="false" aria-label="搜索书签">
+            <button id="search-clear-btn" class="search-clear-btn hidden" type="button" aria-label="清除搜索">
+              <svg viewBox="0 0 14 14" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Always-reserved header slot so the bookmark grid stays at the exact same vertical position across all levels -->
+      <div id="grid-header-slot" class="grid-header-slot">
+        <nav id="folder-nav" class="folder-nav hidden" aria-label="文件夹导航">
+          <button id="back-btn" class="nav-back-btn" type="button" aria-label="返回上一级">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.2 3.2L5.4 8l4.8 4.8"/>
+            </svg>
+            <span id="back-btn-label">返回</span>
+          </button>
+          <ol id="breadcrumbs" class="breadcrumbs"></ol>
+        </nav>
+
+        <div id="search-status" class="search-status hidden" role="status"></div>
+      </div>
+
+      <section id="bookmark-grid" class="bookmark-grid" aria-label="书签图标网格"></section>
+
+      <div id="empty-state" class="empty-state hidden" role="status">
+        <p id="empty-text">暂无书签</p>
+      </div>
+    </div>
+  </main>
+
+  <button id="customize-btn" class="customize-btn" type="button" aria-label="自定义" aria-expanded="false" aria-controls="customize-panel">
+    <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <line x1="3.5" y1="6" x2="16.5" y2="6"/>
+      <circle cx="7.5" cy="6" r="1.7" fill="currentColor"/>
+      <line x1="3.5" y1="10" x2="16.5" y2="10"/>
+      <circle cx="12.5" cy="10" r="1.7" fill="currentColor"/>
+      <line x1="3.5" y1="14" x2="16.5" y2="14"/>
+      <circle cx="8.5" cy="14" r="1.7" fill="currentColor"/>
+    </svg>
+    <span id="customize-btn-label">自定义</span>
+  </button>
+
+  <aside id="customize-panel" class="customize-panel hidden" role="dialog" aria-label="自定义起始页">
+    <div class="panel-header">
+      <h2 id="panel-title" class="panel-title">自定义起始页</h2>
+      <button id="close-panel-btn" class="panel-close-btn" type="button" aria-label="关闭设置">
+        <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <path d="M4 4l8 8M12 4l-8 8"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="panel-section">
+      <div id="label-background" class="section-label">背景</div>
+      <div class="segmented-control" role="tablist" aria-label="背景模式">
+        <button id="mode-solid-btn" class="segment-btn active" type="button" data-mode="solid">纯色</button>
+        <button id="mode-wallpaper-btn" class="segment-btn" type="button" data-mode="wallpaper">壁纸</button>
+      </div>
+    </div>
+
+    <div id="solid-controls" class="panel-section">
+      <div class="swatch-grid" id="swatch-grid">
+        <button class="swatch swatch-system" type="button" data-color="system" data-swatch-key="system"></button>
+        <button class="swatch" type="button" data-color="#F5F5F7" style="--swatch:#F5F5F7" data-swatch-key="safariLight"></button>
+        <button class="swatch" type="button" data-color="#FFFFFF" style="--swatch:#FFFFFF" data-swatch-key="pureWhite"></button>
+        <button class="swatch" type="button" data-color="#F4EFE6" style="--swatch:#F4EFE6" data-swatch-key="warmSand"></button>
+        <button class="swatch" type="button" data-color="#E8EEF5" style="--swatch:#E8EEF5" data-swatch-key="mistBlue"></button>
+        <button class="swatch" type="button" data-color="#E8EFEA" style="--swatch:#E8EFEA" data-swatch-key="softSage"></button>
+        <button class="swatch" type="button" data-color="#2B2B2D" style="--swatch:#2B2B2D" data-swatch-key="graphite"></button>
+        <button class="swatch" type="button" data-color="#1E1E1E" style="--swatch:#1E1E1E" data-swatch-key="safariDark"></button>
+        <label class="swatch swatch-custom" id="custom-color-label">
+          <input id="custom-color-input" type="color" value="#F5F5F7">
+          <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 3.5v9M3.5 8h9"/>
+          </svg>
+        </label>
+      </div>
+    </div>
+
+    <div id="wallpaper-controls" class="panel-section hidden">
+      <div id="wallpaper-dropzone" class="wallpaper-dropzone" tabindex="0" role="button">
+        <input id="wallpaper-file-input" type="file" accept="image/*" hidden>
+        <div id="wallpaper-empty-prompt" class="dropzone-prompt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="8.5" cy="9.5" r="1.4"/>
+            <path d="M21 16l-5-5-6 6-2-2-5 5"/>
+          </svg>
+          <span id="label-upload-prompt">点击或拖拽图片上传壁纸</span>
+        </div>
+        <div id="wallpaper-preview-wrap" class="wallpaper-preview-wrap hidden">
+          <img id="wallpaper-preview-img" alt="">
+          <div class="wallpaper-preview-actions">
+            <button id="change-wallpaper-btn" class="mini-btn" type="button">更换</button>
+            <button id="remove-wallpaper-btn" class="mini-btn danger" type="button">移除</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label id="label-dim" for="dim-slider" class="control-label">背景压暗</label>
+        <input id="dim-slider" type="range" min="0" max="55" step="1" value="12">
+        <span id="dim-value" class="control-value">12%</span>
+      </div>
+
+      <div class="control-row">
+        <span id="label-fit" class="control-label">缩放方式</span>
+        <div class="segmented-control compact">
+          <button id="fit-cover-btn" class="segment-btn fit-btn active" type="button" data-fit="cover">铺满</button>
+          <button id="fit-contain-btn" class="segment-btn fit-btn" type="button" data-fit="contain">适应</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-divider"></div>
+
+    <div class="panel-section">
+      <div class="control-row stacked">
+        <label id="label-scope" for="scope-select" class="control-label">书签显示范围</label>
+        <select id="scope-select" class="mac-select">
+          <option id="opt-scope-all" value="all">全部书签（合并显示）</option>
+          <option id="opt-scope-bar" value="bar">仅书签栏</option>
+          <option id="opt-scope-folders" value="folders">按系统分类文件夹</option>
+        </select>
+      </div>
+
+      <div class="control-row stacked">
+        <span id="label-appearance" class="control-label">外观模式</span>
+        <div class="segmented-control compact">
+          <button id="theme-auto-btn" class="segment-btn theme-btn active" type="button" data-theme-pref="auto">自动</button>
+          <button id="theme-light-btn" class="segment-btn theme-btn" type="button" data-theme-pref="light">浅色</button>
+          <button id="theme-dark-btn" class="segment-btn theme-btn" type="button" data-theme-pref="dark">深色</button>
+        </div>
+      </div>
+
+      <div class="control-row stacked">
+        <span id="label-language" class="control-label">语言</span>
+        <div class="segmented-control compact">
+          <button id="lang-zh-btn" class="segment-btn lang-btn active" type="button" data-lang="zh">中文</button>
+          <button id="lang-en-btn" class="segment-btn lang-btn" type="button" data-lang="en">English</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

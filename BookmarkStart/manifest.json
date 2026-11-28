@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "BookmarkStart",
+  "version": "1.7.1",
+  "description": "模仿 macOS Safari 的极简新标签页：自动跟随系统深浅色、支持纯色与自定义壁纸、持久化缓存与预加载全部文件夹书签图标、拖拽排序与移入/移出文件夹、中英文切换与随网格联动的隐藏式顶部搜索栏。",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "favicon"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
